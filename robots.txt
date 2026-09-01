@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# جلوگیری از کراول بخش‌های مدیریتی
+Disallow: /admin/
+Disallow: /api/admin/
+
+# نقشهٔ سایت (لطفاً آدرس را به دامنهٔ واقعی خود تغییر دهید)
+Sitemap: https://donyaye-ketab.example/sitemap.xml
