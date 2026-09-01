@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>جک تصادفی — دنیای کتاب</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/frontend/css/joke.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">دنیای کتاب | Donyaye Ketab</div>
+  </header>
+
+  <main class="container">
+    <h1>جک تصادفی</h1>
+
+    <div id="joke" class="card">در حال بارگذاری...</div>
+
+    <div class="controls">
+      <label for="provider">منبع:</label>
+      <select id="provider" aria-label="انتخاب منبع جک">
+        <option value="official">Official Joke API</option>
+        <option value="icanhaz">icanhazdadjoke.com</option>
+      </select>
+
+      <button id="newJoke" class="btn">جک جدید</button>
+    </div>
+
+    <p class="note">توجه: این صفحه از APIهای عمومی خارجی برای دریافت جک استفاده می‌کند.</p>
+  </main>
+
+  <footer class="footer">
+    <small>© 2026 دنیای کتاب</small>
+  </footer>
+
+  <script src="/frontend/js/joke.js"></script>
+</body>
+</html>
