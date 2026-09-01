@@ -1,0 +1,111 @@
+// prisma/schema.prisma
+// Dev: SQLite. For production switch provider to 'postgresql' and update DATABASE_URL.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  password  String
+  role      String   @default("admin")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Customer {
+  id        Int      @id @default(autoincrement())
+  name      String?
+  phone     String
+  whatsapp  String?
+  email     String?
+  orders    Order[]
+  createdAt DateTime @default(now())
+}
+
+model Category {
+  id        Int      @id @default(autoincrement())
+  name      String
+  slug      String   @unique
+  enabled   Boolean  @default(true)
+  products  Product[]
+  createdAt DateTime @default(now())
+}
+
+model Product {
+  id           Int      @id @default(autoincrement())
+  title        String
+  author       String?
+  description  String?
+  priceCents   Int      @default(0)
+  currency     String   @default("AFN")
+  format       String   @default("PHYSICAL")
+  stock        Int      @default(0)
+  isbn         String?
+  publishedAt  Int?
+  language     String   @default("fa")
+  slug         String   @unique
+  coverPath    String?
+  pdfPath      String?
+  enabled      Boolean  @default(true)
+  categoryId   Int?
+  category     Category? @relation(fields: [categoryId], references: [id])
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+model Order {
+  id          Int       @id @default(autoincrement())
+  orderNumber String    @unique
+  customerId  Int
+  customer    Customer  @relation(fields: [customerId], references: [id])
+  totalCents  Int
+  paymentMethod String?
+  status      String    @default("جدید")
+  items       OrderItem[]
+  createdAt   DateTime  @default(now())
+}
+
+model OrderItem {
+  id        Int     @id @default(autoincrement())
+  orderId   Int
+  order     Order   @relation(fields: [orderId], references: [id])
+  productId Int
+  product   Product @relation(fields: [productId], references: [id])
+  priceCents Int
+  quantity  Int
+}
+
+model Payment {
+  id        Int     @id @default(autoincrement())
+  orderId   Int
+  order     Order   @relation(fields: [orderId], references: [id])
+  provider  String
+  amountCents Int
+  status    String
+  meta      Json?
+  createdAt DateTime @default(now())
+}
+
+model WhatsappMessage {
+  id        Int     @id @default(autoincrement())
+  from      String
+  to        String
+  body      String
+  direction String
+  payload   Json?
+  createdAt DateTime @default(now())
+}
+
+model Setting {
+  id    Int    @id @default(autoincrement())
+  key   String @unique
+  value String
+  type  String?
+}
